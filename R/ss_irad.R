@@ -139,7 +139,9 @@ sea_surface_irradiance_piCurve <- function(
         P <- data_climato_solar$P
         WV <- data_climato_solar$WV
         alpha <- data_climato_solar$alpha
-        beta <- (3.912 / data_climato_solar$V) * (database_info$lambda)^alpha
+        # beta <- (3.912 / data_climato_solar$V) * (database_info$lambda)^alpha
+        H_a_km <- 1  # assumed aerosol scale height, in km    # added_Dec4
+        beta <- (3.912 / data_climato_solar$V) * H_a_km
         AM <- data_climato_solar$AM
         RH <- data_climato_solar$RH
         W <- data_climato_solar$W
@@ -192,7 +194,8 @@ sea_surface_irradiance_piCurve <- function(
 
     incoming_term <- Fo * cos(zenith_angle * pi / 180) * T_o * T_w * T_oz
     Ia <- incoming_term * T_aa * (T_r^1.5) * (1 - T_as)
-    Ir <- incoming_term * T_aa * (1 - T_r^0.95)
+    # Ir <- incoming_term * T_aa * (1 - T_r^0.95)
+    Ir <- 0.5 * incoming_term * T_aa * (1 - T_r^0.95)   # added_Dec4
 
     Edd <- incoming_term * T_r * T_a * (1 - rho_d)
     Eds <- (Ia + Ir) * (1 - rho_s)

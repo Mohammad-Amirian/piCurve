@@ -36,7 +36,8 @@ trans_rayleigh <-
             stop("`wavelength` must contain positive values.")
         }
         M_theta_prime <- corrected_air_mass
-        lambda <- wavelength
+        # lambda <- wavelength     # micrometer
+        lambda <- wavelength / 1000 # added_Dec4    # nanometer
         exp(-M_theta_prime / (115.6406 * lambda ^ 4 - 1.335 * lambda ^ 2))
     }
 
@@ -93,7 +94,6 @@ aerosol_transmittance <-
         theta_radians <- zenith_angle * pi / 180
 
         # units: turbidity_coef is Km-1 & wavelength is nm
-
         AOD <- beta * (lambda / 550)^( -alpha )
 
         Ta <- # trans_aerosol
@@ -129,15 +129,21 @@ surface_reflectance <- function(zenith_angle, W = 2.83){
 
     theta <- zenith_angle
 
-    if (W > 2) {
-        if (theta >= 40) {
-            b <- -7.14 * 1e-4 * W + 0.0618
-            rho_dsp <- 0.0253 * exp(b * (theta - 40))
-        } else {
-            rho_dsp <- 0
-        }
-
+    # if (W > 2) {
+    #     if (theta >= 40) {
+    #         b <- -7.14 * 1e-4 * W + 0.0618
+    #         rho_dsp <- 0.0253 * exp(b * (theta - 40))
+    #     }
+    #     else {rho_dsp <- 0}
+    # } else {
+    #     rho_dsp <- fresnel_reflectance(theta)
+    # }
+    # added_Dec4
+    if (W > 2 && theta >= 40) {
+        b <- -7.14 * 1e-4 * W + 0.0618
+        rho_dsp <- 0.0253 * exp(b * (theta - 40))
     } else {
+        # use empirical wind-dependent formula otherwise
         rho_dsp <- fresnel_reflectance(theta)
     }
 
