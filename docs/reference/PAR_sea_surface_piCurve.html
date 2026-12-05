@@ -19,7 +19,7 @@ sea_surface_irradiance_piCurve()."><!-- mathjax --><script src="https://cdnjs.cl
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">piCurve</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.6</span>
       </span>
     </div>
 
@@ -99,7 +99,7 @@ Default is <code>266</code>.</p></dd>
 
 <dt id="arg-data-climato-solar">data_climato_solar<a class="anchor" aria-label="anchor" href="#arg-data-climato-solar"></a></dt>
 <dd><p>Optional list or one-row data frame of atmospheric
-inputs. If <code>NULL</code>, default climatological values are used.</p></dd>
+inputs. If <code>NULL</code>, default climatological values are used. For details, see <code><a href="sea_surface_irradiance_piCurve.html">sea_surface_irradiance_piCurve()</a></code>.</p></dd>
 
 
 <dt id="arg-lambda-min">lambda_min<a class="anchor" aria-label="anchor" href="#arg-lambda-min"></a></dt>
@@ -168,7 +168,7 @@ consistent with the Gregg and Carder (1990) formulation.</p>
 <span class="r-in"><span>  sample_date <span class="op">=</span> <span class="st">"2024-07-24"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_min lambda_max  units      PAR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        400        700 W m^-2 388.0663</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        400        700 W m^-2 379.2161</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Return PAR in energy units</span></span></span>
 <span class="r-in"><span><span class="fu">PAR_sea_surface_piCurve</span><span class="op">(</span></span></span>
@@ -178,7 +178,7 @@ consistent with the Gregg and Carder (1990) formulation.</p>
 <span class="r-in"><span>  units <span class="op">=</span> <span class="st">"umol photons m^-2 s^-1"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_min lambda_max                  units      PAR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        400        700 umol photons m^-2 s^-1 1771.053</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        400        700 umol photons m^-2 s^-1 1735.647</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Restrict integration bounds</span></span></span>
 <span class="r-in"><span><span class="fu">PAR_sea_surface_piCurve</span><span class="op">(</span></span></span>
@@ -188,8 +188,8 @@ consistent with the Gregg and Carder (1990) formulation.</p>
 <span class="r-in"><span>  lambda_min <span class="op">=</span> <span class="fl">450</span>,</span></span>
 <span class="r-in"><span>  lambda_max <span class="op">=</span> <span class="fl">650</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_min lambda_max  units      PAR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        450        650 W m^-2 269.3301</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_min lambda_max  units     PAR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        450        650 W m^-2 266.387</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example based on coordinates and time</span></span></span>
 <span class="r-in"><span><span class="va">DATE</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2024-03-20"</span><span class="op">)</span></span></span>
@@ -205,8 +205,8 @@ consistent with the Gregg and Carder (1990) formulation.</p>
 <span class="r-in"><span>  database_info <span class="op">=</span> <span class="va">GreggCarder1990</span>,</span></span>
 <span class="r-in"><span>  sample_date <span class="op">=</span> <span class="va">DATE</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_min lambda_max  units     PAR</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1        400        700 W m^-2 470.549</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   lambda_min lambda_max  units      PAR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        400        700 W m^-2 464.3195</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

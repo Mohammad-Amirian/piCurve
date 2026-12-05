@@ -38,9 +38,38 @@ correction of extraterrestrial irradiance.}
 Default is \code{266}. If not supplied, users may estimate ozone depth using
 \code{\link[=ozone_depth_piCurve]{ozone_depth_piCurve()}}.}
 
-\item{data_climato_solar}{Optional list or one-row data frame of atmospheric
-inputs (e.g., pressure, water vapor, aerosol properties). If \code{NULL},
-default climatological values are used.}
+\item{data_climato_solar}{Optional named list or one-row data frame
+containing atmospheric inputs for a single calculation. When supplied,
+all of the following fields must be present as numeric scalars:
+\describe{
+\item{\code{P}}{Atmospheric pressure (mb, equivalent to hPa).}
+\item{\code{WV}}{Total precipitable water vapour, expressed as an
+equivalent liquid-water column depth (cm).}
+\item{\code{alpha}}{Dimensionless Angstrom exponent controlling
+the wavelength dependence of aerosol optical depth.}
+\item{\code{V}}{Horizontal visibility (km); must be strictly positive.
+Used to estimate aerosol optical depth at 550 nm.}
+\item{\code{AM}}{Dimensionless aerosol air-mass type index,
+ranging from 1 (marine) to 10 (continental).}
+\item{\code{RH}}{Relative humidity in percent.}
+\item{\code{W}}{Wind speed (m/s).}
+\item{\code{O3}}{Total column ozone (Dobson units, DU).
+Overrides the separate \code{H_oz} argument.}
+}
+
+When \code{NULL}, fixed defaults are used:
+\code{P = 1010.5}, \code{WV = 3.25}, \code{alpha = 0.5},
+\code{AM = 5.5}, \code{RH = 68.5}, and \code{W = 2.83},
+with units as specified above. Aerosol optical depth at 550 nm
+is set to \code{beta = 0.27}, and total column ozone is taken
+from \code{H_oz}.
+
+When atmospheric inputs are supplied, aerosol optical depth at
+550 nm is calculated as
+\eqn{\tau_a(550) = (3.912 / V) H_a},
+assuming a fixed aerosol scale height \eqn{H_a = 1} km,
+with visibility \eqn{V} expressed in km. The resulting optical
+depth is dimensionless and is passed internally as \code{beta}.}
 }
 \value{
 A data frame with columns:
@@ -103,11 +132,13 @@ sea_surface_irradiance_piCurve(
 )
 
 # Example using Gregg & Carder (1990) dataset
-sea_surface_irradiance_piCurve(
-  zenith_angle = 30,
-  database_info = GreggCarder1990,
-  sample_date = "2024-07-24"
-)
+SSirad <-
+    sea_surface_irradiance_piCurve(
+        zenith_angle = 30,
+        database_info = GreggCarder1990,
+        sample_date = "2024-07-24"
+    )
+head(SSirad, 3)
 
 # Example based on coordinators & time (unknown zenith angle)
 DATE <- as.Date("2024-03-20")

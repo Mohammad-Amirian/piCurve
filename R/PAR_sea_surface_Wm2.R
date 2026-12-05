@@ -15,7 +15,7 @@
 #' @param H_oz Numeric scalar. Total column ozone depth in Dobson Units (DU).
 #'   Default is `266`.
 #' @param data_climato_solar Optional list or one-row data frame of atmospheric
-#'   inputs. If `NULL`, default climatological values are used.
+#'   inputs. If `NULL`, default climatological values are used. For details, see [sea_surface_irradiance_piCurve()].
 #' @param lambda_min Numeric scalar. Lower wavelength bound for PAR integration
 #'   in nm. Default is `400`.
 #' @param lambda_max Numeric scalar. Upper wavelength bound for PAR integration

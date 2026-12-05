@@ -35,7 +35,7 @@ correction of extraterrestrial irradiance.}
 Default is \code{266}.}
 
 \item{data_climato_solar}{Optional list or one-row data frame of atmospheric
-inputs. If \code{NULL}, default climatological values are used.}
+inputs. If \code{NULL}, default climatological values are used. For details, see \code{\link[=sea_surface_irradiance_piCurve]{sea_surface_irradiance_piCurve()}}.}
 
 \item{lambda_min}{Numeric scalar. Lower wavelength bound for PAR integration
 in nm. Default is \code{400}.}
