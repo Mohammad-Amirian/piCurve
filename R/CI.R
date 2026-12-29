@@ -31,6 +31,10 @@
 ConfInt_piCurve <- function(Fitted_Model, Clevel = 0.95){
     n <- length(Fitted_Model$par)
 
+    if (!("StDev" %in% names(Fitted_Model$par))) {
+        stop("Confidence intervals are only available for MLE fits.")
+    }
+
     Est.Error <-  # solve the calculated Hessian matrix
         tryCatch(sqrt(diag(solve(Fitted_Model$hessian))),
                  error = function (e) rep(NA, n))

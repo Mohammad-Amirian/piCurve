@@ -27,7 +27,8 @@
 #'
 #' @export
 Tidy_piCurve <- function(fit, clevel = NULL) {
-    has_hessian <- !is.null(fit$hessian)
+    # has_hessian <- !is.null(fit$hessian)
+    has_hessian <- !is.null(fit$hessian) && "StDev" %in% names(fit$par)
 
     # Default confidence level handling
     if (has_hessian && is.null(clevel)) {

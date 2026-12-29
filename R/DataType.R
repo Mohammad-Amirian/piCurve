@@ -104,10 +104,19 @@ DataType_piCurve <- function(data, n_cores = 1) {
                     R2adj <- fit$SQA["R2adj"]
                 }
 
-                # over-write!
-                if (model == "lm"){
-                    fit_lm <- summary(lm(I ~ P, data))
-                    R2adj <- fit_lm$adj.r.squared
+                if (model == "lm") {
+
+                    fit_lm <- stats::lm(P ~ I, data = data)
+
+                    R2adj <- R2_piCurve(
+                        data = data,
+                        model_fit = stats::fitted(fit_lm),
+                        Nparams = fit_lm$rank
+                    )[["R2adj"]]
+
+                    if (is.finite(R2adj) && R2adj > 0.94) {
+                        R2adj <- 1
+                    }
                 }
 
                 if (model == "lm" && R2adj > 0.94) {

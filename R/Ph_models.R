@@ -254,6 +254,8 @@ Ph08_Prioul_extended <- function(data, parameters){
             Pmax * I_ratio_Lroots * exp(-Iratio_b)
     }
 
+    PPhat <- PPhat / (2 * theta)
+
     return(PPhat)
 }
 
@@ -271,19 +273,17 @@ Ph09_Blackman_extended_4params <- function(data, parameters){
     # irradiance profile
     I <- data$I
 
-    # calculate photosynthesis ratevalues
-    if ("R" %in% names(parameters)){
-        R  <- parameters["R"]
-        PPhat <-
-            alpha * I + Heaviside(I - Ik) * (Pmax - alpha * I) +
-            Heaviside(I - Ikb) * (-beta * (I - Ikb)) + R
+    # # calculate photosynthesis rate
+    R <- if ("R" %in% names(parameters)) {
+        parameters["R"]
     } else {
-        PPhat <-
-            alpha * I + Heaviside(I - Ik) * (Pmax - alpha * I) +
-            Heaviside(I - Ikb) * (-beta * (I - Ikb))
+        0
     }
 
-
+    PPhat <-
+        pmin(alpha * I, Pmax) -
+        pmax(beta * I - Pmax, 0) +
+        R
 
     return(PPhat)
 }

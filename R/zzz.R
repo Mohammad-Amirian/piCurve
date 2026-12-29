@@ -23,7 +23,8 @@
         # "piCurve 0.4.4 loaded:: new feature added, see ?day_length_piCurve()"
         # "piCurve 0.4.5 loaded:: extraterrestrial_irradiance_corrected debugged."
         # "piCurve 0.4.6 loaded:: Module II: Clear-Sky Surface Irradiance is debugged."
-        "piCurve 0.4.7 loaded:: documentations of module II are updatd."
+        # "piCurve 0.4.7 loaded:: documentations of module II are updated."
+        "piCurve 0.4.8 loaded::module I updated with bug fixes and improvements to Ph08, Ph09, and Ph16."
     )
 }
 

@@ -202,11 +202,24 @@ Fit_piModel <- function(data,
             )
     }
 
-    # over-write!
-    if (data_type == "lm") {
-        fit_lm <- summary(lm(I ~ P, data))
-        stop(paste("Light-limited data detected. Model summary:\n",
-                   paste(capture.output(fit_lm), collapse = "\n")))
+    # Light-limited model
+    if (data_type %in% c("lm", "ll")) {
+
+        data_type <- "ll"
+        model_name <- "lm"
+
+        if (is.null(parameters)) {
+
+            form <- if (DarkReactionRate_R) P ~ I else {P ~ 0 + I}
+
+            b <- coef(lm(form, data = data))
+
+            parameters <- c(alpha = b[["I"]])
+
+            if (DarkReactionRate_R) {
+                parameters <- c(parameters, R = b[["(Intercept)"]])
+            }
+        }
     }
 
     # if parameters is missing, use get_start_piPars() function ----
@@ -214,10 +227,9 @@ Fit_piModel <- function(data,
         parameters <- cbind(get_start_piPars(na.omit(data)), StDev = 1, shape = 0.9)[1,]
     }
 
-    if (DarkReactionRate_R == TRUE) {
+    if (DarkReactionRate_R && !("R" %in% names(parameters))) {
         parameters <- c(parameters, R = 0)
     }
-
 
     # necessary par impact on info_criteria suuch as AIC, so rm them -----
     if (!(model_name %in% extra_param_models)) {
@@ -239,6 +251,31 @@ Fit_piModel <- function(data,
             parameters <- c(parameters, StDev = 1)
         )
     )
+
+    # Retain only parameters required by the linear model
+    if (data_type == "ll") {
+
+        active <- c("alpha", "R")
+
+        if (!missing(STATapp) && tolower(STATapp) == "mle") {
+            active <- c(active, "StDev")
+        }
+
+        parameters <- parameters[names(parameters) %in% active]
+
+        if (!("alpha" %in% names(parameters))) {
+            stop("The linear model requires alpha.")
+        }
+    }
+
+    # Avoid one-dimensional Nelder-Mead optimization
+    if (data_type == "ll" && length(parameters) == 1L &&
+        missing(Method)) {
+
+        bounded <- any(is.finite(c(LowerBnd, UpperBnd)))
+
+        Method <- if (bounded) "L-BFGS-B" else "BFGS"
+    }
 
     # select the model specified by the user
     equation <- Model_setup(which_model = model_name, data_type)
@@ -323,8 +360,10 @@ Fit_piModel <- function(data,
     # to (-Inf, Inf). Thus, I am excluding them from other models before taking
     # the absolute value (abs()) of the optimized values.
 
-    ifelse(nameFormat(model_name) %in% c("ls6", "ph08"),
-           # In equations ls6 and ph08, shape ranges from -Inf to Inf
+    ifelse(nameFormat(model_name) %in% c("ls6", "ph08", "ph16", "fasham", "fashamnonrh", "16"),
+           # For LS6, Ph08, and Ph16, the raw shape parameter ranges
+           # from -Inf to Inf and is transformed using a sigmoid function.
+           # Preserve its sign, along with that of R.
            fit$par[!(names(fit$par) %in% c("shape", "R"))] <- abs(fit$par[!(names(fit$par) %in% c("shape", "R"))]),
            # the other the equations
            fit$par[names(fit$par) != "R"] <- abs(fit$par[names(fit$par) != "R"])
@@ -343,16 +382,6 @@ Fit_piModel <- function(data,
         missing(STATapp) || tolower(STATapp) == "mse",
         fit$par <- fit$par[names(fit$par) != "StDev"], # rm StDev
         fit
-    )
-
-    ifelse(
-        data_type == "ls",
-        fit$par <- fit$par[names(fit$par) != "beta"], # rm beta
-        ifelse(
-            data_type == "ll",
-            fit$par <- fit$par[!(names(fit$par) %in% c("beta", "alpha"))],
-            fit
-        )
     )
 
     ### ----

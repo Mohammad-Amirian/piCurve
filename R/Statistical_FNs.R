@@ -72,28 +72,36 @@ MSE_piCurve <- function(data, model_fit){
 #'
 #' R2_piCurve(df, model_fit, Nparams = length(fit$par))
 #'
-R2_piCurve <- function(data, model_fit, Nparams){
+R2_piCurve <- function(data, model_fit, Nparams) {
 
-    # empirical photosynthetic rate profile
     P <- data$P
-    # square difference between empirical P and estimated P
-    diff_squared_val <- (P - model_fit)^2
-    # take column-wise mean from the empirical data
-    mean_databar <- mean(P, na.rm = TRUE)
-    # subtract each vector from its mean value
-    SST <- (P - mean_databar)^2
-    # take column-wise sum
-    SST <- sum(SST)
-    # take column-wise sum from square diff between empirical data and the fit
-    SSE <-  sum(diff_squared_val, na.rm = TRUE)
+    N <- length(P)
 
-    # calculate R2
-    R2 <- 1 - SSE/SST
+    invalid <- c(R2 = NA_real_, R2adj = NA_real_)
 
-    # calculate adjusted R2
-    N = length(P)                # number of data points
+    if (length(model_fit) != N) {
+        stop("Observed and predicted values must have equal lengths.")
+    }
 
-    R2adj <- 1 - ( (N-1) / (N-Nparams) ) * (1-R2)
+    if (N < 2 || any(!is.finite(P)) ||
+        any(!is.finite(model_fit))) {
+        return(invalid)
+    }
+
+    SSE <- sum((P - model_fit)^2)
+    SST <- sum((P - mean(P))^2)
+
+    if (!is.finite(SSE) || !is.finite(SST) || SST == 0) {
+        return(invalid)
+    }
+
+    R2 <- 1 - SSE / SST
+
+    R2adj <- if (N > Nparams) {
+        1 - ((N - 1) / (N - Nparams)) * (1 - R2)
+    } else {
+        NA_real_
+    }
 
     return(c(R2 = R2, R2adj = R2adj))
 }
